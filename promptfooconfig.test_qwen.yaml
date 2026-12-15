@@ -1,0 +1,23 @@
+description: "Locked Test Set (15 cases) - Qwen (qwen-plus) | v2_guarded 一次性盲测"
+
+commandLineOptions:
+  maxConcurrency: 2
+  cache: false
+
+prompts:
+  - "{{case_id}}"
+
+providers:
+  - id: "file://evals/eval_provider.py"
+    label: "qwen-plus | v2_guarded"
+    config:
+      provider: "qwen"
+      model: "qwen-plus"
+      prompt_version: "v2_guarded"
+      simulator_provider: "deepseek"
+      simulator_model: "deepseek-chat"
+      max_turns: 5
+      delay_sec: 0.5
+      checkpoint_path: "experiments/runs/20261214_08_test15_qwen_v2/eval_provider.checkpoint.jsonl"
+
+tests: "file://evals/promptfoo_tests_test_15.json"

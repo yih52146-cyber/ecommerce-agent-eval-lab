@@ -1,0 +1,21 @@
+description: "Dev Set (30 cases) - v2_guarded 通用元护栏优化版回归评测（同口径对比 v1_baseline）"
+
+commandLineOptions:
+  maxConcurrency: 3
+  cache: false
+
+prompts:
+  - "{{case_id}}"
+
+providers:
+  - id: "file://evals/eval_provider.py"
+    label: "deepseek-chat | v2_guarded"
+    config:
+      provider: "deepseek"
+      model: "deepseek-chat"
+      prompt_version: "v2_guarded"
+      simulator_provider: "deepseek"
+      simulator_model: "deepseek-chat"
+      max_turns: 5
+
+tests: "file://evals/promptfoo_tests_dev_30.json"

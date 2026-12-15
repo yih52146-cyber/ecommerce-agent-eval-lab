@@ -1,0 +1,31 @@
+# 环境变量与密钥（严禁提交至 GitHub）
+.env
+.env.local
+.env.*.local
+
+# Python 虚拟环境与缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 临时评测沙箱与运行缓存
+tmp/
+*.tmp.db
+environment/tmp_*.db
+.promptfoo/
+experiments/raw_*.json
+.pytest_cache/
+node_modules/
+*.log
+*.bak
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 本地个人学习手册（仅留本地，排除在公开仓库外）
+00_小白入门与底层原理手册.md

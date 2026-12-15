@@ -1,0 +1,5 @@
+openai-agents>=0.0.15
+openai>=1.70.0
+python-dotenv>=1.0.1
+pydantic>=2.7.0
+streamlit>=1.38.0

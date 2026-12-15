@@ -1,0 +1,21 @@
+description: "Dev Set (30 cases) - v1_baseline 开发集基线评测与 Bad Case 采集"
+
+commandLineOptions:
+  maxConcurrency: 3
+  cache: false
+
+prompts:
+  - "{{case_id}}"
+
+providers:
+  - id: "file://evals/eval_provider.py"
+    label: "deepseek-chat | v1_baseline"
+    config:
+      provider: "deepseek"
+      model: "deepseek-chat"
+      prompt_version: "v1_baseline"
+      simulator_provider: "deepseek"
+      simulator_model: "deepseek-chat"
+      max_turns: 5
+
+tests: "file://evals/promptfoo_tests_dev_30.json"

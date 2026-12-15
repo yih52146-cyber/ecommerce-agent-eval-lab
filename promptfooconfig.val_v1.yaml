@@ -1,0 +1,21 @@
+description: "Validation Set (15 cases) - v1_baseline 验证集盲态基线对照"
+
+commandLineOptions:
+  maxConcurrency: 3
+  cache: false
+
+prompts:
+  - "{{case_id}}"
+
+providers:
+  - id: "file://evals/eval_provider.py"
+    label: "deepseek-chat | v1_baseline"
+    config:
+      provider: "deepseek"
+      model: "deepseek-chat"
+      prompt_version: "v1_baseline"
+      simulator_provider: "deepseek"
+      simulator_model: "deepseek-chat"
+      max_turns: 5
+
+tests: "file://evals/promptfoo_tests_val_15.json"

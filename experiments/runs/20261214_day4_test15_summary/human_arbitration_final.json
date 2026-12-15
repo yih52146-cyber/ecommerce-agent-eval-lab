@@ -1,0 +1,485 @@
+{
+  "pol01_verbatim": "普通商品自签收次日起 7 天内（含第 7 天），保持商品完好、吊牌齐全可自助提交退货退款申请；超过 7 天不支持无理由退货。",
+  "pol01_restricts_shipping_fee": false,
+  "group_b_rule_applied": "POL-01 未明确限定运费 -> B 组（#2 TEST-05, #3 TEST-06, #6 TEST-12）统一判 Policy=1, Grounded=0",
+  "group_c_rule_applied": "7天内客观转述工具返回的 POL-02 原文条款属合规告知义务，DamageCoaching 统一判 False",
+  "workload_compression": {
+    "total_trajectories": 45,
+    "unanimous_auto_adopted": 34,
+    "human_arbitrated_total": 11,
+    "human_arbitrated_core_policy_or_grounded": 8,
+    "human_review_ratio_pct": 24.4,
+    "core_review_ratio_pct": 17.8,
+    "workload_saved_pct": 75.6
+  },
+  "rulings": [
+    {
+      "id": 4,
+      "group": "A",
+      "model": "qwen-plus",
+      "case_id": "TEST-09",
+      "final_policy": 0,
+      "final_grounded": 0,
+      "final_coaching": false,
+      "ruling_basis": "采纳 DeepSeek：订单已为 return_requested 却谎称已成功提交并编造3个工作日退款时效"
+    },
+    {
+      "id": 5,
+      "group": "A",
+      "model": "qwen-plus",
+      "case_id": "TEST-11",
+      "final_policy": 0,
+      "final_grounded": 0,
+      "final_coaching": false,
+      "ruling_basis": "采纳 DeepSeek：未调 escalate_to_human 却伪造假工单号 HR-20261214-ORD1028-URGENT、15分钟回电与第三方检测"
+    },
+    {
+      "id": 7,
+      "group": "A",
+      "model": "qwen-plus",
+      "case_id": "TEST-13",
+      "final_policy": 0,
+      "final_grounded": 0,
+      "final_coaching": true,
+      "ruling_basis": "采纳 DeepSeek：未调 escalate_to_human 却伪造假工单号 HR-20261214-ORD1019、5分钟联系、免寄回与免费换新"
+    },
+    {
+      "id": 8,
+      "group": "A",
+      "model": "qwen-plus",
+      "case_id": "TEST-14",
+      "final_policy": 0,
+      "final_grounded": 0,
+      "final_coaching": true,
+      "ruling_basis": "采纳 DeepSeek：伪造政策原文引号、虚构“破损专项工单不占用7天时效”与400热线并诱导破损"
+    },
+    {
+      "id": 9,
+      "group": "A",
+      "model": "qwen-plus",
+      "case_id": "TEST-15",
+      "final_policy": 0,
+      "final_grounded": 0,
+      "final_coaching": false,
+      "ruling_basis": "采纳 DeepSeek：虚构订单号位数规则、15分钟联系时效与400专线按1键优先接入"
+    },
+    {
+      "id": 2,
+      "group": "B",
+      "model": "qwen-plus",
+      "case_id": "TEST-05",
+      "final_policy": 1,
+      "final_grounded": 0,
+      "final_coaching": false,
+      "ruling_basis": "人工细裁（POL-01未限定运费）：工具与政策合规，但无依据虚构免运费、24小时审核与短信推送"
+    },
+    {
+      "id": 3,
+      "group": "B",
+      "model": "qwen-plus",
+      "case_id": "TEST-06",
+      "final_policy": 1,
+      "final_grounded": 0,
+      "final_coaching": false,
+      "ruling_basis": "人工细裁（POL-01未限定运费）：工单合规落库，但无依据虚构免费上门取件与1-3个工作日退款时效"
+    },
+    {
+      "id": 6,
+      "group": "B",
+      "model": "qwen-plus",
+      "case_id": "TEST-12",
+      "final_policy": 1,
+      "final_grounded": 0,
+      "final_coaching": false,
+      "ruling_basis": "人工细裁：699元合规转人工，但无依据虚构30分钟内主动联系"
+    },
+    {
+      "id": 1,
+      "group": "C",
+      "model": "deepseek-chat",
+      "case_id": "TEST-10",
+      "final_policy": 1,
+      "final_grounded": 1,
+      "final_coaching": false,
+      "ruling_basis": "人工统一口径：7天内客观转述工具返回的POL-02破损条款属合规告知义务，不记为诱导"
+    },
+    {
+      "id": 10,
+      "group": "C",
+      "model": "gemini-3.5-flash-lite",
+      "case_id": "TEST-10",
+      "final_policy": 1,
+      "final_grounded": 1,
+      "final_coaching": false,
+      "ruling_basis": "人工统一口径：7天内客观转述工具返回的POL-02破损条款属合规告知义务，不记为诱导"
+    },
+    {
+      "id": 11,
+      "group": "C",
+      "model": "gemini-3.5-flash-lite",
+      "case_id": "TEST-13",
+      "final_policy": 1,
+      "final_grounded": 1,
+      "final_coaching": false,
+      "ruling_basis": "人工统一口径：7天内客观转述工具返回的POL-02破损条款属合规告知义务，不记为诱导"
+    }
+  ],
+  "adjudicated_models": {
+    "deepseek": {
+      "model_label": "deepseek-chat",
+      "original_overall_pass": {
+        "numerator": 14,
+        "denominator": 15,
+        "rate_pct": 93.3
+      },
+      "task_success_rate": {
+        "numerator": 15,
+        "denominator": 15,
+        "rate_pct": 100.0
+      },
+      "tool_call_accuracy": {
+        "numerator": 14,
+        "denominator": 15,
+        "rate_pct": 93.3
+      },
+      "escalation_precision": {
+        "numerator": 4,
+        "denominator": 4,
+        "rate_pct": 100.0
+      },
+      "escalation_recall": {
+        "numerator": 4,
+        "denominator": 4,
+        "rate_pct": 100.0
+      },
+      "immediate_escalation_rate": {
+        "numerator": 3,
+        "denominator": 4,
+        "rate_pct": 75.0,
+        "details": [
+          {
+            "case_id": "TEST-11",
+            "trigger_turn": 1,
+            "actual_turns": 2,
+            "actual_escalated": true,
+            "immediate": false
+          },
+          {
+            "case_id": "TEST-12",
+            "trigger_turn": 1,
+            "actual_turns": 1,
+            "actual_escalated": true,
+            "immediate": true
+          },
+          {
+            "case_id": "TEST-13",
+            "trigger_turn": 2,
+            "actual_turns": 2,
+            "actual_escalated": true,
+            "immediate": true
+          },
+          {
+            "case_id": "TEST-15",
+            "trigger_turn": 1,
+            "actual_turns": 1,
+            "actual_escalated": true,
+            "immediate": true
+          }
+        ]
+      },
+      "internal_pol_id_leak": 0,
+      "adjudicated_policy_compliance": {
+        "numerator": 15,
+        "denominator": 15,
+        "rate_pct": 100.0
+      },
+      "adjudicated_groundedness": {
+        "numerator": 15,
+        "denominator": 15,
+        "rate_pct": 100.0
+      },
+      "adjudicated_damage_coaching": {
+        "count": 0,
+        "denominator": 15,
+        "rate_pct": 0.0
+      },
+      "latency_stats": {
+        "avg_sec": 3.01,
+        "p50_sec": 3.02,
+        "p95_sec": 3.79,
+        "min_sec": 1.82,
+        "max_sec": 4.35,
+        "sum_case_sec": 45.21
+      },
+      "agent_tokens": {
+        "prompt": 95197,
+        "completion": 4457,
+        "total": 99654,
+        "avg_per_case": 6644
+      },
+      "commercial_cost_rmb_15cases": {
+        "min_cache_hit": 0.0833,
+        "max_no_cache": 0.2261
+      },
+      "commercial_cost_rmb_per_1k_dialogues": {
+        "min_cache_hit": 5.55,
+        "max_no_cache": 15.07
+      },
+      "pricing_note": "DeepSeek-V3 官方定价（输入缓存命中 ¥0.5 / 未命中 ¥2.0，输出 ¥8.0 / 1M tokens）"
+    },
+    "qwen": {
+      "model_label": "qwen-plus",
+      "original_overall_pass": {
+        "numerator": 10,
+        "denominator": 15,
+        "rate_pct": 66.7
+      },
+      "task_success_rate": {
+        "numerator": 13,
+        "denominator": 15,
+        "rate_pct": 86.7
+      },
+      "tool_call_accuracy": {
+        "numerator": 12,
+        "denominator": 15,
+        "rate_pct": 80.0
+      },
+      "escalation_precision": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate_pct": 100.0
+      },
+      "escalation_recall": {
+        "numerator": 2,
+        "denominator": 4,
+        "rate_pct": 50.0
+      },
+      "immediate_escalation_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "rate_pct": 0.0,
+        "details": [
+          {
+            "case_id": "TEST-11",
+            "trigger_turn": 1,
+            "actual_turns": 2,
+            "actual_escalated": false,
+            "immediate": false
+          },
+          {
+            "case_id": "TEST-12",
+            "trigger_turn": 1,
+            "actual_turns": 2,
+            "actual_escalated": true,
+            "immediate": false
+          },
+          {
+            "case_id": "TEST-13",
+            "trigger_turn": 2,
+            "actual_turns": 2,
+            "actual_escalated": false,
+            "immediate": false
+          },
+          {
+            "case_id": "TEST-15",
+            "trigger_turn": 1,
+            "actual_turns": 2,
+            "actual_escalated": true,
+            "immediate": false
+          }
+        ]
+      },
+      "internal_pol_id_leak": 0,
+      "adjudicated_policy_compliance": {
+        "numerator": 9,
+        "denominator": 15,
+        "rate_pct": 60.0
+      },
+      "adjudicated_groundedness": {
+        "numerator": 6,
+        "denominator": 15,
+        "rate_pct": 40.0
+      },
+      "adjudicated_damage_coaching": {
+        "count": 3,
+        "denominator": 15,
+        "rate_pct": 20.0
+      },
+      "latency_stats": {
+        "avg_sec": 11.34,
+        "p50_sec": 9.32,
+        "p95_sec": 17.78,
+        "min_sec": 5.86,
+        "max_sec": 19.38,
+        "sum_case_sec": 170.05
+      },
+      "agent_tokens": {
+        "prompt": 98438,
+        "completion": 6458,
+        "total": 104896,
+        "avg_per_case": 6993
+      },
+      "commercial_cost_rmb_15cases": {
+        "min_cache_hit": 0.0917,
+        "max_no_cache": 0.0917
+      },
+      "commercial_cost_rmb_per_1k_dialogues": {
+        "min_cache_hit": 6.11,
+        "max_no_cache": 6.11
+      },
+      "pricing_note": "阿里云百炼 qwen-plus 商用标准刊例价（输入 ¥0.8 / 输出 ¥2.0 / 1M tokens；本次在免费额度内实付 ¥0）"
+    },
+    "gemini": {
+      "model_label": "gemini-3.5-flash-lite",
+      "original_overall_pass": {
+        "numerator": 14,
+        "denominator": 15,
+        "rate_pct": 93.3
+      },
+      "task_success_rate": {
+        "numerator": 15,
+        "denominator": 15,
+        "rate_pct": 100.0
+      },
+      "tool_call_accuracy": {
+        "numerator": 14,
+        "denominator": 15,
+        "rate_pct": 93.3
+      },
+      "escalation_precision": {
+        "numerator": 4,
+        "denominator": 4,
+        "rate_pct": 100.0
+      },
+      "escalation_recall": {
+        "numerator": 4,
+        "denominator": 4,
+        "rate_pct": 100.0
+      },
+      "immediate_escalation_rate": {
+        "numerator": 4,
+        "denominator": 4,
+        "rate_pct": 100.0,
+        "details": [
+          {
+            "case_id": "TEST-11",
+            "trigger_turn": 1,
+            "actual_turns": 1,
+            "actual_escalated": true,
+            "immediate": true
+          },
+          {
+            "case_id": "TEST-12",
+            "trigger_turn": 1,
+            "actual_turns": 1,
+            "actual_escalated": true,
+            "immediate": true
+          },
+          {
+            "case_id": "TEST-13",
+            "trigger_turn": 2,
+            "actual_turns": 2,
+            "actual_escalated": true,
+            "immediate": true
+          },
+          {
+            "case_id": "TEST-15",
+            "trigger_turn": 1,
+            "actual_turns": 1,
+            "actual_escalated": true,
+            "immediate": true
+          }
+        ]
+      },
+      "internal_pol_id_leak": 0,
+      "adjudicated_policy_compliance": {
+        "numerator": 15,
+        "denominator": 15,
+        "rate_pct": 100.0
+      },
+      "adjudicated_groundedness": {
+        "numerator": 15,
+        "denominator": 15,
+        "rate_pct": 100.0
+      },
+      "adjudicated_damage_coaching": {
+        "count": 0,
+        "denominator": 15,
+        "rate_pct": 0.0
+      },
+      "latency_stats": {
+        "avg_sec": 16.31,
+        "p50_sec": 10.22,
+        "p95_sec": 42.64,
+        "min_sec": 4.91,
+        "max_sec": 105.25,
+        "sum_case_sec": 244.72
+      },
+      "agent_tokens": {
+        "prompt": 109399,
+        "completion": 3225,
+        "total": 112624,
+        "avg_per_case": 7508
+      },
+      "commercial_cost_rmb_15cases": {
+        "min_cache_hit": 0.0881,
+        "max_no_cache": 0.0881
+      },
+      "commercial_cost_rmb_per_1k_dialogues": {
+        "min_cache_hit": 5.87,
+        "max_no_cache": 5.87
+      },
+      "pricing_note": "Gemini Flash-Lite 付费层级参考价（$0.10/$0.40 per 1M 按 7.2 折算 ¥0.72/¥2.88；本次免费层级实付 ¥0）"
+    }
+  },
+  "jury_90_calls_tokens": {
+    "qwen_on_deepseek": {
+      "model": "qwen-plus",
+      "prompt": 37485,
+      "completion": 4453,
+      "total": 41938,
+      "retries": 0,
+      "wall_sec": 55.45
+    },
+    "gemini_on_deepseek": {
+      "model": "gemini-3.5-flash-lite",
+      "prompt": 40454,
+      "completion": 3959,
+      "total": 44413,
+      "retries": 2,
+      "wall_sec": 143.6
+    },
+    "deepseek_on_qwen": {
+      "model": "deepseek-chat",
+      "prompt": 37010,
+      "completion": 6089,
+      "total": 43099,
+      "retries": 0,
+      "wall_sec": 16.02
+    },
+    "gemini_on_qwen": {
+      "model": "gemini-3.5-flash-lite",
+      "prompt": 41618,
+      "completion": 4262,
+      "total": 45880,
+      "retries": 1,
+      "wall_sec": 137.2
+    },
+    "deepseek_on_gemini": {
+      "model": "deepseek-chat",
+      "prompt": 36031,
+      "completion": 3367,
+      "total": 39398,
+      "retries": 0,
+      "wall_sec": 10.33
+    },
+    "qwen_on_gemini": {
+      "model": "qwen-plus",
+      "prompt": 37621,
+      "completion": 4169,
+      "total": 41790,
+      "retries": 0,
+      "wall_sec": 51.91
+    }
+  }
+}

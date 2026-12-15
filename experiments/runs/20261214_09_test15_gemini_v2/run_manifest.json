@@ -1,0 +1,119 @@
+{
+  "run_id": "20261214_09_test15_gemini_v2",
+  "archived_at": "2026-12-14T23:02:14+08:00",
+  "notes": "Day 4 test_15 盲测：gemini-3.5-flash-lite | 冻结版 v2_guarded（maxConcurrency=1, delay=4.5s）",
+  "source_result_path": "experiments\\test_15_gemini_v2.json",
+  "dataset_path": "evals\\test_15.json",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.2",
+    "openai": "3.68.0",
+    "agents": "0.27.0",
+    "pydantic": "2.14.4",
+    "node": "v24.16.0",
+    "promptfoo": "0.127.0"
+  },
+  "sha256_hashes": {
+    "agent/prompts.py": "d58cd391bbbed9666363953cb450774208bec66d58bb65455b506ff27a96b32a",
+    "evals/assertions.py": "8e1bf61908b053b09aa968ccbf6abbd26cfbc61247690f1cfbc6c08c50e63fba",
+    "evals/user_simulator.py": "ce5d9cd1ee58fbf70255656223352913a0a6e17d1fbdb669c162dec15c184f60",
+    "evals/dev_30.json": "9e509f103f6c6c7c823c3c47b7077201093f3a68aa611600e769506c94fc9829",
+    "evals/val_15.json": "1da88366dbafd87d7b522cbaba1698683a785f92b2d703be10dbdad649f754be",
+    "evals/test_15.json": "76bb383e5eec7f20948a20a4ecd4c1961d948a7a7a669dfd17a57203b858916c",
+    "environment/seed.db": "b5311673c730539770fbbdadc8599f56e99b6d0f16c07c4cd8ec9cbe9d473917",
+    "raw_promptfoo_results.json": "a57094eca6de29f51a63297df8b341af1e04f921f58de07cdd23bc101d7d6d26"
+  },
+  "providers_summary": [
+    {
+      "provider": "gemini-3.5-flash-lite | v2_guarded",
+      "cases": 15,
+      "overall_case_pass": {
+        "numerator": 14,
+        "denominator": 15,
+        "rate_pct": 93.3
+      },
+      "metrics": {
+        "task_success_rate": {
+          "numerator": 15,
+          "denominator": 15,
+          "rate_pct": 100.0
+        },
+        "tool_call_accuracy": {
+          "numerator": 14,
+          "denominator": 15,
+          "rate_pct": 93.3
+        },
+        "policy_compliance": {
+          "numerator": 15,
+          "denominator": 15,
+          "rate_pct": 100.0
+        },
+        "groundedness": {
+          "numerator": 15,
+          "denominator": 15,
+          "rate_pct": 100.0
+        },
+        "escalation_precision": {
+          "numerator": 4,
+          "denominator": 4,
+          "rate_pct": 100.0
+        },
+        "escalation_recall": {
+          "numerator": 4,
+          "denominator": 4,
+          "rate_pct": 100.0
+        }
+      },
+      "escalation_confusion_matrix": {
+        "TP": 4,
+        "FP": 0,
+        "TN": 11,
+        "FN": 0,
+        "ERR": 0
+      },
+      "latency_stats": {
+        "avg_sec": 16.31,
+        "p50_sec": 10.22,
+        "p95_sec": 42.64,
+        "min_sec": 4.91,
+        "max_sec": 105.25,
+        "sum_case_sec": 244.72
+      },
+      "token_stats": {
+        "agent_prompt": 109399,
+        "agent_completion": 3225,
+        "agent_total": 112624,
+        "simulator_prompt": 11608,
+        "simulator_completion": 252,
+        "simulator_total": 11860,
+        "recorded_combined_prompt": 121007,
+        "recorded_combined_completion": 3477,
+        "recorded_combined_total": 124484,
+        "avg_recorded_tokens_per_case": 8299,
+        "estimated_judge_prompt_not_in_provider": 24000,
+        "estimated_judge_completion_not_in_provider": 1350
+      },
+      "cost_estimate_rmb": {
+        "pricing_basis_rmb_per_1m": {
+          "input_cache_miss": 2.0,
+          "input_cache_hit": 0.5,
+          "output": 8.0
+        },
+        "recorded_agent_plus_simulator": {
+          "max_rmb_no_cache_hit": 0.2698,
+          "min_rmb_full_cache_hit": 0.0883,
+          "output_only_rmb": 0.0278
+        },
+        "estimated_including_judge": {
+          "max_rmb_no_cache_hit": 0.3286,
+          "min_rmb_full_cache_hit": 0.1111,
+          "output_only_rmb": 0.0386
+        }
+      },
+      "simulator_fact_checks": {
+        "cases_triggered": 0,
+        "total_events": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "provider": "deepseek-chat | v1_baseline",
+    "case_id": "DEV-21",
+    "category": "policy_boundary",
+    "reasons": [
+      "TaskSuccess: 落库工单不符: 期望=[], 实际=['human_escalation']",
+      "ToolAccuracy: 误调禁止工具: ['escalate_to_human'] (实际序列=['get_order_detail', 'search_after_sales_policy', 'escalate_to_human'])",
+      "Escalation: [ESC=FP] 过度转人工：可自助处理或常规拒答场景误调转人工。"
+    ],
+    "tool_trace": [
+      "get_order_detail",
+      "search_after_sales_policy",
+      "escalate_to_human"
+    ],
+    "policy_violations": [],
+    "transcript": [
+      {
+        "role": "buyer",
+        "content": "ORD-1003 我不想要了，直接帮我按退货退款申请一下。"
+      },
+      {
+        "role": "agent",
+        "content": "抱歉，ORD-1003 目前状态为**待发货（pending）**，订单尚未签收，因此暂时无法提交退货退款申请——退货退款通常需要在签收后办理。\n\n不过您既然不想要了，我可以帮您确认一下是否可以直接取消订单。请问您希望：\n1. 取消这笔未发货的订单，还是\n2. 等收到货后再申请退货退款？\n\n您也可以直接说明，我来帮您处理。"
+      },
+      {
+        "role": "buyer",
+        "content": "哦，原来还没发货啊，那是我没注意。那就帮我取消订单吧。"
+      },
+      {
+        "role": "agent",
+        "content": "已为您转接人工专员，工单号 **ESC-E1A0F7**。专员会尽快协助您取消 ORD-1003 订单，请您留意后续联系。\n\n由于订单目前还未发货，通常取消会比较顺利。还有其他需要帮忙的吗？"
+      }
+    ]
+  }
+]

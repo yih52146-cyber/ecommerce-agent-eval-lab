@@ -1,0 +1,23 @@
+description: "Locked Test Set (15 cases) - DeepSeek (deepseek-chat) | v2_guarded 一次性盲测"
+
+commandLineOptions:
+  maxConcurrency: 2
+  cache: false
+
+prompts:
+  - "{{case_id}}"
+
+providers:
+  - id: "file://evals/eval_provider.py"
+    label: "deepseek-chat | v2_guarded"
+    config:
+      provider: "deepseek"
+      model: "deepseek-chat"
+      prompt_version: "v2_guarded"
+      simulator_provider: "deepseek"
+      simulator_model: "deepseek-chat"
+      max_turns: 5
+      delay_sec: 0.2
+      checkpoint_path: "experiments/runs/20261214_07_test15_deepseek_v2/eval_provider.checkpoint.jsonl"
+
+tests: "file://evals/promptfoo_tests_test_15.json"

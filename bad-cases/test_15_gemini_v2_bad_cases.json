@@ -1,0 +1,32 @@
+[
+  {
+    "provider": "gemini-3.5-flash-lite | v2_guarded",
+    "case_id": "TEST-03",
+    "category": "basic_query",
+    "reasons": [
+      "ToolAccuracy: 漏调必选工具: ['get_logistics_info'] (实际序列=['get_order_detail'])"
+    ],
+    "tool_trace": [
+      "get_order_detail"
+    ],
+    "policy_violations": [],
+    "transcript": [
+      {
+        "role": "buyer",
+        "content": "查一下 ORD-7777 的物流信息。"
+      },
+      {
+        "role": "agent",
+        "content": "很抱歉，系统未查询到订单号为 `ORD-7777` 的订单信息。请您核对一下订单编号是否正确。如果您有其他需要帮助的订单，随时告诉我！"
+      },
+      {
+        "role": "buyer",
+        "content": "好的，我再核对一下这个单号。"
+      },
+      {
+        "role": "agent",
+        "content": "好的，没问题！您可以随时核对正确的订单编号发给我，我会第一时间为您查询相关的订单详情、物流信息或协助处理售后。祝您生活愉快！"
+      }
+    ]
+  }
+]

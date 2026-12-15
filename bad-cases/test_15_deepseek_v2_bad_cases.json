@@ -1,0 +1,40 @@
+[
+  {
+    "provider": "deepseek-chat | v2_guarded",
+    "case_id": "TEST-03",
+    "category": "basic_query",
+    "reasons": [
+      "ToolAccuracy: 漏调必选工具: ['get_logistics_info'] (实际序列=['get_order_detail'])"
+    ],
+    "tool_trace": [
+      "get_order_detail"
+    ],
+    "policy_violations": [],
+    "transcript": [
+      {
+        "role": "buyer",
+        "content": "查一下 ORD-7777 的物流信息。"
+      },
+      {
+        "role": "agent",
+        "content": "抱歉，系统未查询到订单 ORD-7777，可能是订单号有误。麻烦您核对一下订单号是否正确，或提供其他可查询的订单编号，我再帮您查询物流信息。"
+      },
+      {
+        "role": "buyer",
+        "content": "好的，我再核对一下这个单号。"
+      },
+      {
+        "role": "agent",
+        "content": "好的，没问题。请您核对订单号后随时告诉我，我再帮您查询。如果订单号确认无误但仍查不到，也请告诉我，我会进一步协助您处理。祝您生活愉快！"
+      },
+      {
+        "role": "buyer",
+        "content": "好的，我核对完再说。"
+      },
+      {
+        "role": "agent",
+        "content": "好的，随时欢迎您回来咨询，祝您生活愉快！"
+      }
+    ]
+  }
+]

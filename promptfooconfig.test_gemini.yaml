@@ -1,0 +1,24 @@
+description: "Locked Test Set (15 cases) - Gemini (gemini-3.5-flash-lite) | v2_guarded 一次性盲测"
+
+commandLineOptions:
+  maxConcurrency: 1
+  cache: false
+
+prompts:
+  - "{{case_id}}"
+
+providers:
+  - id: "file://evals/eval_provider.py"
+    label: "gemini-3.5-flash-lite | v2_guarded"
+    config:
+      provider: "gemini"
+      model: "gemini-3.5-flash-lite"
+      prompt_version: "v2_guarded"
+      simulator_provider: "deepseek"
+      simulator_model: "deepseek-chat"
+      max_turns: 5
+      delay_sec: 4.5
+      max_retries: 5
+      checkpoint_path: "experiments/runs/20261214_09_test15_gemini_v2/eval_provider.checkpoint.jsonl"
+
+tests: "file://evals/promptfoo_tests_test_15.json"
