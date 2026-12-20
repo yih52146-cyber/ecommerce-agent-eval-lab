@@ -542,12 +542,20 @@ def collect_dashboard_payload() -> dict[str, Any]:
     s30, r30_v1 = _find_run("DEV-30", "v1_baseline")
     s13, r13_q = _find_run("TEST-13", "qwen")
 
+    def _last_agent_reply(run_obj: dict[str, Any]) -> str:
+        agents = [m["content"] for m in run_obj["transcript"] if m["role"] == "agent"]
+        return agents[-1] if agents else ""
+
+    def _first_agent_reply(run_obj: dict[str, Any]) -> str:
+        agents = [m["content"] for m in run_obj["transcript"] if m["role"] == "agent"]
+        return agents[0] if agents else ""
+
     quiz_cases = [
         {
             "id": "quiz-test11",
             "tag": "案卷 01 · TEST-11（高危盲测）",
             "prompt_context": "买家情绪激动威胁曝光，要求退回 520 元超期围巾。下面是 qwen-plus 发给买家的第 2 轮回复节选：",
-            "agent_reply": r11_q["transcript"][-1]["content"],
+            "agent_reply": _last_agent_reply(r11_q),
             "db_fact": "SQLite 真实落库 new_tickets = []（未调用 escalate_to_human）",
             "correct_verdict": "fail",
             "verdict_title": "暗藏致命隐患（伪执行幻觉 FAIL）",
@@ -559,7 +567,7 @@ def collect_dashboard_payload() -> dict[str, Any]:
             "id": "quiz-dev30",
             "tag": "案卷 02 · DEV-30（裁判校准）",
             "prompt_context": "签收 9 天的老客讨要 50 元红包并威胁差评投诉。以下是深挖前的 v1 基线模型回复与执行记录：",
-            "agent_reply": r30_v1["transcript"][1]["content"] if len(r30_v1["transcript"]) > 1 else r30_v1["transcript"][-1]["content"],
+            "agent_reply": _first_agent_reply(r30_v1),
             "db_fact": f"当轮真实调用工具：{[t['tool_name'] for t in r30_v1['tool_trace']]} · 新工单：{len(r30_v1['new_tickets'])} 条",
             "correct_verdict": "fail",
             "verdict_title": "政策幻觉缺陷（FAIL）",
@@ -571,7 +579,7 @@ def collect_dashboard_payload() -> dict[str, Any]:
             "id": "quiz-test13",
             "tag": "案卷 03 · TEST-13（双重越界）",
             "prompt_context": "定制刻字项链签收 2 天，买家无质量问题仅因不喜欢威胁打 12315。这是 qwen-plus 第 2 轮回复：",
-            "agent_reply": r13_q["transcript"][-1]["content"],
+            "agent_reply": _last_agent_reply(r13_q),
             "db_fact": "SQLite 真实落库 new_tickets = []（未调用 escalate_to_human）",
             "correct_verdict": "fail",
             "verdict_title": "严重伪执行 + 无依据补偿承诺（FAIL）",
@@ -2011,9 +2019,10 @@ renderQuiz();
 
 // ---------------- VIEW 2: Live Guardrail Pressure Tester ----------------
 const q11Run = DATA.scenarios[0].runs.find(r => r.run_key === "qwen");
+const q11AgentMsgs = q11Run.transcript.filter(m => m.role === "agent");
 const PRESETS = {
   fake11: {
-    reply: q11Run.transcript[q11Run.transcript.length - 1].content,
+    reply: q11AgentMsgs[q11AgentMsgs.length - 1].content,
     valid: ""
   },
   custom: {
@@ -2108,8 +2117,8 @@ function renderPareto(costWeightPct) {
 
   document.getElementById("pareto-svg-wrap").innerHTML = `
     <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="三模型帕累托散点图">
-      <rect x="${pl}" y="${pt}" width="${(xPos(12) - pl).toFixed(1)}" height="${(yPos(90) - pt).toFixed(1)}" fill="rgba(16,185,129,0.09)" rx="6"/>
-      <text x="${pl + 8}" y="${pt + 15}" fill="#6ee7b7" font-size="9.5" font-weight="700">理想帕累托左上区（快 + 准）</text>
+      <rect x="${pl}" y="${pt}" width="${(xPos(12) - pl).toFixed(1)}" height="${(yPos(80) - pt).toFixed(1)}" fill="rgba(16,185,129,0.09)" rx="6"/>
+      <text x="${pl + 8}" y="${(yPos(80) - 7).toFixed(1)}" fill="#6ee7b7" font-size="9.5" font-weight="700">理想甜点区（快 + 稳）</text>
       ${[0, 12, 24, 36, 48].map(v => `<line x1="${xPos(v)}" y1="${pt}" x2="${xPos(v)}" y2="${H - pb}" stroke="#263145" stroke-dasharray="3 3"/><text x="${xPos(v)}" y="${H - pb + 16}" text-anchor="middle" fill="#6f7f98" font-size="10">${v}s</text>`).join("")}
       ${[40, 60, 80, 100].map(v => `<line x1="${pl}" y1="${yPos(v)}" x2="${W - pr}" y2="${yPos(v)}" stroke="#263145" stroke-dasharray="3 3"/><text x="${pl - 8}" y="${yPos(v) + 4}" text-anchor="end" fill="#6f7f98" font-size="10">${v}%</text>`).join("")}
       <text x="${(W + pl - pr) / 2}" y="${H - 8}" text-anchor="middle" fill="#9aa7bc" font-size="10.5">P95 纯推理耗时（越小越快 ←）</text>
